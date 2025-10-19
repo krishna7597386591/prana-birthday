@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Prana! 🎉</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Elegant Font -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Inter:wght@400;600;800&display=swap');
+        
+        /* Custom styles for elegance and charm */
+        .elegant-font {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        body {
+            /* More magical and deeper background gradient */
+            background: linear-gradient(135deg, #1f002c 0%, #4a0050 50%, #831843 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Confetti/Sparkle Animation (Now with more vibrant colors) */
+        .sparkle {
+            position: absolute;
+            width: 12px; /* Increased size */
+            height: 12px; /* Increased size */
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            animation: sparkle-float 3s ease-out forwards;
+            filter: drop-shadow(0 0 8px var(--sparkle-color)); /* Stronger glow */
+            z-index: 1000; /* Higher z-index to ensure visibility */
+        }
+
+        @keyframes sparkle-float {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; } 
+            100% { transform: translate(var(--x), var(--y)) scale(0.5); opacity: 0; }
+        }
+
+        /* Simple floating balloon animation using CSS */
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            width: 30px;
+            height: 40px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, var(--balloon-color-light), var(--balloon-color-dark));
+            box-shadow: inset -5px -5px 5px rgba(0,0,0,0.2);
+            animation: float-up var(--duration) infinite ease-in-out;
+            z-index: 50; /* Explicit z-index for balloons */
+        }
+
+        @keyframes float-up {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+            50% { transform: translateY(-100vh) rotate(5deg); opacity: 1; }
+            100% { transform: translateY(-200vh) rotate(-5deg); opacity: 0; }
+        }
+
+        /* Main card is more ethereal and pulses gently */
+        .birthday-card {
+            backdrop-filter: blur(15px); /* Stronger blur effect */
+            background-color: rgba(255, 255, 255, 0.08); /* More subtle transparency */
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), 0 0 90px rgba(255, 153, 204, 0.5); /* Stronger pink glow */
+            animation: pulse-shadow 4s infinite alternate; /* Gentle pulsing effect */
+            z-index: 20; /* Explicit z-index for card */
+        }
+
+        @keyframes pulse-shadow {
+            0% { box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), 0 0 90px rgba(255, 153, 204, 0.5); }
+            100% { box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), 0 0 120px rgba(255, 100, 150, 0.8); }
+        }
+
+        /* Responsive Text Scaling */
+        @media (max-width: 600px) {
+            .hero-text { font-size: 3rem !important; }
+            .date-text { font-size: 1.5rem !important; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container mx-auto p-4 md:p-8">
+        <!-- Main Elegant Card -->
+        <div class="birthday-card relative max-w-4xl mx-auto rounded-3xl p-6 sm:p-12 text-center text-white space-y-8">
+            
+            <!-- Confetti/Balloons Emojis -->
+            <div class="text-6xl space-x-6 mb-4">
+                <span>💖</span>
+                <span>✨</span>
+                <span>👑</span>
+                <span>🍰</span>
+            </div>
+
+            <!-- Title and Name -->
+            <h1 class="elegant-font hero-text text-6xl md:text-8xl font-bold text-pink-300 drop-shadow-xl transition duration-500 hover:scale-105">
+                Happy Birthday, Prana!
+            </h1>
+
+            <!-- Main Message (Updated to be more personal) -->
+            <p class="text-xl md:text-2xl font-light leading-relaxed max-w-2xl mx-auto italic text-white/90">
+                Meri sabse pyaari **Prana**, tumhe janamdin ki dher saari shubhkamnayein! Tumhara yeh din tumhari tarah hi vibrant aur khoobsurat ho. You deserve the best!
+            </p>
+
+            <!-- Countdown Timer - Clickable for a reveal -->
+            <div id="countdownContainer" class="pt-4 pb-2">
+                <p id="countdown" 
+                   class="date-text text-3xl md:text-5xl font-extrabold text-yellow-200 mt-4 cursor-pointer hover:text-yellow-100 transition duration-300" 
+                   onclick="toggleSecretMessage()">
+                    <!-- Countdown will be injected here -->
+                </p>
+                <span class="text-lg font-normal block mt-2 text-white/80 select-none">Click the countdown for a secret message! (Secret Message ke liye click karo!)</span>
+            </div>
+
+            <!-- The Secret Message (Initially Hidden) -->
+            <div id="secretMessage" class="hidden mt-8 p-6 bg-yellow-400/20 rounded-xl border border-yellow-300 shadow-xl transition-opacity duration-1000">
+                <p class="elegant-font text-2xl text-yellow-100 font-semibold">
+                    **P.S. You are my best friend and the reason I smile every single day. I love you more than words can say! ❤️**
+                </p>
+            </div>
+
+            <!-- Why You're Special Section (New Content) -->
+            <div class="pt-8 border-t border-white/20">
+                <h2 class="text-3xl font-semibold text-pink-300 mb-6 elegant-font">5 Reasons Why You're Magical ✨ (Tumhare 5 Magical Reasons)</h2>
+                <ul class="list-none space-y-4 text-xl text-left max-w-md mx-auto">
+                    <li class="flex items-start text-white/95"><span class="mr-3 text-2xl text-red-300">💖</span>**Heart of Gold:** Your empathy and kindness inspire everyone around you. (Tumhara dil sone ka hai)</li>
+                    <li class="flex items-start text-white/95"><span class="mr-3 text-2xl text-purple-300">🧠</span>**Fierce Mind:** You're brilliant, insightful, and always teaching me something new. (Tum bahut hoshiyaar ho)</li>
+                    <li class="flex items-start text-white/95"><span class="mr-3 text-2xl text-teal-300">😂</span>**Best Laugh:** Your laughter is infectious and instantly makes my day better. (Tumhari hansi sabse acchi hai)</li>
+                    <li class="flex items-start text-white/95"><span class="mr-3 text-2xl text-pink-300">🌟</span>**Elegance & Grace:** You carry yourself with such poise and style. (Tumhara andaaz sabse alag hai)</li>
+                    <li class="flex items-start text-white/95"><span class="mr-3 text-2xl text-yellow-300">🤝</span>**My Rock:** You're the most loyal and supportive best friend I could ever ask for. (Tum meri sabse acchi dost ho)</li>
+                </ul>
+            </div>
+
+            <!-- Interactive Sparkle Button -->
+            <button id="sparkleButton" 
+                    class="mt-10 px-10 py-4 bg-pink-500 hover:bg-pink-400 text-white font-bold text-xl rounded-full transition duration-300 ease-in-out transform hover:scale-105 shadow-2xl active:bg-pink-600 focus:outline-none focus:ring-4 focus:ring-pink-300/50"
+                    onclick="createSparkles(event, 50)">
+                Shower Her With Magic! 🎁 (Magic ki Barsaat!)
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // --- Firebase Setup (Required Global Variables) ---
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+        // --------------------------------------------------
+
+        // Colors for the confetti/sparkles
+        const confettiColors = ['#ff69b4', '#9333ea', '#fcd34d', '#a7f3d0', '#ffffff', '#ff0000']; 
+
+        /**
+         * Creates a burst of confetti/sparkles at the given position.
+         * @param {Event|null} event - The click event object, or null to center.
+         * @param {number} count - The number of sparkles to create.
+         */
+        function createSparkles(event, count) {
+            const container = document.body;
+            let x, y;
+
+            if (event && event.clientX) {
+                x = event.clientX;
+                y = event.clientY;
+            } else {
+                // Center the sparkles if no event is provided
+                x = window.innerWidth / 2;
+                y = window.innerHeight / 2;
+            }
+            
+            for (let i = 0; i < count; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.classList.add('sparkle');
+                
+                // Get a random color for the sparkle
+                const randomColor = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+                sparkle.style.backgroundColor = randomColor;
+                sparkle.style.setProperty('--sparkle-color', randomColor);
+                
+                // Random position and size around the trigger point
+                const offsetX = (Math.random() - 0.5) * 150;
+                const offsetY = (Math.random() - 0.5) * 150;
+                
+                sparkle.style.left = `${x + offsetX}px`;
+                sparkle.style.top = `${y + offsetY}px`;
+                sparkle.style.width = `${Math.random() * 8 + 4}px`;
+                sparkle.style.height = sparkle.style.width;
+
+                // Set CSS variables for animation end point (scatter effect)
+                const destX = (Math.random() - 0.5) * 700;
+                const destY = -Math.random() * 700;
+
+                sparkle.style.setProperty('--x', `${destX}px`);
+                sparkle.style.setProperty('--y', `${destY}px`);
+                
+                container.appendChild(sparkle);
+
+                // Clean up the sparkle element after animation finishes
+                sparkle.addEventListener('animationend', () => {
+                    sparkle.remove();
+                });
+            }
+        }
+
+        /**
+         * Creates an array of floating balloons with random colors and start positions.
+         */
+        function createBalloons() {
+            const balloonColors = [
+                '#ff69b4', // Hot Pink
+                '#9333ea', // Violet
+                '#fcd34d', // Yellow/Gold
+                '#a7f3d0', // Mint Green
+                '#ef4444', // Red
+            ];
+
+            for (let i = 0; i < 20; i++) { // Increased number of balloons
+                const balloon = document.createElement('div');
+                balloon.classList.add('balloon');
+                
+                const randomColor = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+                
+                // Set CSS custom properties for color and duration
+                balloon.style.setProperty('--balloon-color-light', randomColor);
+                balloon.style.setProperty('--balloon-color-dark', randomColor.replace('4', '7')); 
+                balloon.style.setProperty('--duration', `${Math.random() * 10 + 15}s`);
+                
+                // Random horizontal start position
+                balloon.style.left = `${Math.random() * 100}vw`; 
+                
+                // Random delay so they don't all start at once
+                balloon.style.animationDelay = `-${Math.random() * 15}s`; // Longer delay range for staggered look
+
+                document.body.appendChild(balloon);
+            }
+        }
+
+        /**
+         * Calculates and updates the countdown to November 13th.
+         */
+        function startCountdown() {
+            const countdownEl = document.getElementById('countdown');
+            const now = new Date();
+            
+            // Set the target date to November 13th of the current year
+            let targetDate = new Date(now.getFullYear(), 10, 13, 0, 0, 0); 
+
+            // If the current date is past Nov 13th, target next year
+            if (now > targetDate) {
+                targetDate.setFullYear(now.getFullYear() + 1);
+            }
+
+            const updateCountdown = () => {
+                const now = new Date().getTime();
+                const distance = targetDate.getTime() - now;
+
+                if (distance < 0) {
+                    // It's the birthday!
+                    countdownEl.innerHTML = "TODAY IS THE DAY! HAPPY BIRTHDAY! 🎉";
+                    clearInterval(interval);
+                    createSparkles(null, 100); // Massive confetti drop
+                    return;
+                }
+
+                // Time calculations for days, hours, minutes and seconds
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                countdownEl.innerHTML = `${days} <span class="text-pink-400 font-medium text-lg md:text-2xl">DAYS</span> | ${hours} <span class="text-pink-400 font-medium text-lg md:text-2xl">HOURS</span> | ${minutes} <span class="text-pink-400 font-medium text-lg md:text-2xl">MINS</span> | ${seconds} <span class="text-pink-400 font-medium text-lg md:text-2xl">SECS</span>`;
+            };
+
+            // Update the count down every 1 second
+            const interval = setInterval(updateCountdown, 1000);
+            updateCountdown(); // Initial call to display immediately
+        }
+
+        /**
+         * Toggles the visibility of the secret message.
+         */
+        function toggleSecretMessage() {
+            const secretMsg = document.getElementById('secretMessage');
+            if (secretMsg.classList.contains('hidden')) {
+                secretMsg.classList.remove('hidden');
+                secretMsg.style.opacity = '0';
+                setTimeout(() => {
+                    secretMsg.style.opacity = '1';
+                }, 10); // Short delay to trigger transition
+            } else {
+                secretMsg.style.opacity = '0';
+                setTimeout(() => {
+                    secretMsg.classList.add('hidden');
+                }, 1000); // Match transition duration
+            }
+        }
+
+
+        // Start effects when the page loads
+        window.onload = function() {
+            // Initial grand confetti burst in the center
+            createSparkles(null, 80); 
+            // Start the infinite floating balloons
+            createBalloons();
+            // Start the countdown timer
+            startCountdown();
+        };
+
+    </script>
+</body>
+</html>
